@@ -1,0 +1,36 @@
+
+/* Three lights in the same room. The scene reads these tokens from :root. */
+:root,
+:root[data-theme="sun"] {
+  /* Sun: a bright morning, the window light on the boards */
+  --bg: #b98a55;
+  --floor: #b98a55; --floor-hi: #d0a46b; --floor-lo: #7a5530;
+  --wall: #efe3cf; --wall-lo: #d8c3a2;
+  --rug: #b44f45; --rug2: #e8d3a0; --beam: #fff6c8;
+  --sky: #8cc9f0; --sky2: #e2f2fb;
+  --ink: #fff7e8; --accent: #e8784f;
+  --title-from: #ffffff; --title-to: #fff0cf; --title-glow: 0.55;
+  color-scheme: light;
+}
+:root[data-theme="lamp"] {
+  /* Lamp: a golden evening */
+  --bg: #8a5a34;
+  --floor: #8d5d37; --floor-hi: #b57b45; --floor-lo: #4f321c;
+  --wall: #c79a6a; --wall-lo: #8e6440;
+  --rug: #8e3b36; --rug2: #d4a86a; --beam: #ffaa54;
+  --sky: #5a3b78; --sky2: #f59a5a;
+  --ink: #ffeed8; --accent: #ffb060;
+  --title-from: #fff1da; --title-to: #ffc78a; --title-glow: 1;
+  color-scheme: dark;
+}
+:root[data-theme="moon"] {
+  /* Moon: the same room by moonlight */
+  --bg: #2d3548;
+  --floor: #3b4560; --floor-hi: #55618a; --floor-lo: #1b2133;
+  --wall: #3a4562; --wall-lo: #232b42;
+  --rug: #4c3552; --rug2: #7a6c8c; --beam: #96b4ff;
+  --sky: #0a1030; --sky2: #1c3158;
+  --ink: #dfe8f4; --accent: #9ab4ff;
+  --title-from: #f2f6ff; --title-to: #a9c0e8; --title-glow: 1;
+  color-scheme: dark;
+}

@@ -1,0 +1,30 @@
+
+/* Three lights on the same green field. The scene reads these tokens from :root. */
+:root,
+:root[data-theme="field"] {
+  /* Field: a bright day */
+  --bg: #4a8f35;
+  --grass: #4a8f35; --grass-hi: #86c551; --grass-lo: #2f6a26;
+  --sky: #6fb6e8; --sky2: #cfe9f4; --tree: #2d5a2a; --sun: #fff1b0;
+  --ink: #f6f4e6; --accent: #e8784f;
+  --title-from: #ffffff; --title-to: #e4f2d0; --title-glow: 0.55;
+  color-scheme: light;
+}
+:root[data-theme="dusk"] {
+  /* Dusk: golden hour */
+  --bg: #3f7a33;
+  --grass: #46802f; --grass-hi: #b3b84e; --grass-lo: #2b5a25;
+  --sky: #3d4180; --sky2: #f0955a; --tree: #1d3a26; --sun: #ffc36a;
+  --ink: #fff0dc; --accent: #ffb060;
+  --title-from: #fff6e2; --title-to: #ffc890; --title-glow: 1;
+  color-scheme: dark;
+}
+:root[data-theme="night"] {
+  /* Night: a moonlit field */
+  --bg: #1f4a30;
+  --grass: #245232; --grass-hi: #43905a; --grass-lo: #143a25;
+  --sky: #0a1030; --sky2: #1c3158; --tree: #0b2118; --sun: #dfe8ff;
+  --ink: #dfe8f4; --accent: #9ab4ff;
+  --title-from: #f2f6ff; --title-to: #a9c0e8; --title-glow: 1;
+  color-scheme: dark;
+}
