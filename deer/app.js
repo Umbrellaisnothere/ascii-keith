@@ -1,3 +1,14 @@
+/*
+ * The page around the scene: the clock and the day (or my own words) in
+ * character cells, the date under them, three light settings, and the controls.
+ *
+ *   ?theme=<name>               the light (remembered when you switch)
+ *   ?title=One%20Page&tag=is%20all%20you%20need   my own words instead of the clock
+ *   ?ui=0                       no controls (for a wallpaper or a recording)
+ *   keys: 1 2 3 or T for the light, space to pause
+ *
+ * Page and scene follow ASCII Koi by pursurer (MIT).
+ */
 (() => {
   "use strict";
   const { createScene, AsciiMark, kinds } = window.AsciiCreatures;
@@ -24,7 +35,7 @@
   const dateLine = document.getElementById("intro-date");
   const ui = document.getElementById("ui");
   if (q.get("ui") === "0") ui.hidden = true;
-  if (location.protocol === "chrome-extension:") document.getElementById("gh")?.remove();
+  if (location.protocol === "chrome-extension:") { document.getElementById("gh")?.remove(); document.getElementById("scenes")?.remove(); }
 
   const cssVar = n => getComputedStyle(root).getPropertyValue(n).trim();
   const palette = () => ({

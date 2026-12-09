@@ -59,6 +59,9 @@ HTML = """<!doctype html>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<nav class="scenes" id="scenes" aria-label="Creatures">
+{nav}
+</nav>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="intro">
   <div class="intro-box" id="intro-box">
@@ -74,12 +77,24 @@ HTML = """<!doctype html>
 {buttons}
   </div>
   <p class="hint"><span class="mouse"><b>click</b> {hint_click}</span><span class="mouse"><b>right-click</b> {hint_feed}</span><span class="touch"><b>tap</b> {hint_click}</span><span class="touch"><b>hold</b> {hint_feed}</span><span class="desk"><b>1 2 3</b> light</span><span class="desk"><b>space</b> pause</span><span id="pause-state"></span></p>
+  <a id="gh" href="{repo}" target="_blank" rel="noopener">★ github</a>
 </div>
 <script src="creatures.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
 """
+
+# The scene cross-links shown in the top-left nav on every page, and the repo the
+# "github" link points to. Links are relative, so they work on GitHub Pages
+# (served under /ascii-keith/), on Vercel (served at the root) and from a local server.
+REPO = "https://github.com/Umbrellaisnothere/ascii-keith"
+SCENES = [("koi", "../"), ("deer", "../deer/"), ("cats", "../cats/")]
+
+def nav_html(current):
+    return "\n".join(
+        '  <a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if slug == current else "", slug)
+        for slug, href in SCENES)
 
 def build(name):
     k = KINDS[name]
@@ -95,7 +110,7 @@ def build(name):
     write(os.path.join(out, "style.css"), css)
     buttons = "\n".join(
         '    <button type="button" role="radio" data-theme-pick="%s" style="--dot:%s">%s</button>' % (n, c, n) for n, c in k["themes"])
-    write(os.path.join(out, "index.html"), HTML.format(buttons=buttons, t0=k["themes"][0][0], **k))
+    write(os.path.join(out, "index.html"), HTML.format(buttons=buttons, t0=k["themes"][0][0], nav=nav_html(k["slug"]), repo=REPO, **k))
     write(os.path.join(out, "manifest.json"), """{
   "manifest_version": 3,
   "name": "%s",

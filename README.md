@@ -16,6 +16,18 @@
 <p align="center"><sub>Part of the <a href="#the-ascii-koi-family">ASCII Koi family</a>: <b>ASCII Koi</b> · <a href="https://github.com/pursurer/codex-koi">Codex Koi</a> · <a href="https://github.com/pursurer/claude-koi-backdrop">Koi Backdrop</a> · <a href="https://github.com/pursurer/one-page-is-all-you-need">One Page</a></sub></p>
 <!-- family-nav:end -->
 
+## Three scenes
+
+This repository now runs three scenes on one engine, each its own full-screen page with the same character-cell clock, the same ripple theme-switch, and a **koi · deer · cats** switcher in the top-left corner:
+
+| Scene | Ground | Left click | Right click | Lights |
+|---|---|---|---|---|
+| **[ASCII Koi](./)** | a pond | a cat paw scoops | feed the koi | pond · black · light |
+| **[ASCII Deer](./deer/)** | a green field | a clap, the herd bolts | toss apples | field · dusk · night |
+| **[ASCII Cats](./cats/)** | a sunbeam floor | a laser dot to chase | toss treats | sun · lamp · moon |
+
+Live, **koi** is the site root, **deer** is at `/deer/` and **cats** is at `/cats/`. Each folder also loads as its own new-tab extension. The deer and cats scenes are new to this fork; see [`deer/README.md`](./deer/README.md) and [`cats/README.md`](./cats/README.md).
+
 ## What you can do
 
 | | |

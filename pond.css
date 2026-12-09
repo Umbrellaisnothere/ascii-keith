@@ -81,6 +81,19 @@ body {
 .themes [data-theme-pick="light"]::before { background: #e9e4da; }
 .hint { margin: 0; display: flex; gap: 18px; flex-wrap: wrap; }
 .hint b { font-weight: 500; color: var(--ink); }
+/* the scene switcher, top-left: koi · deer · cats, the current one outlined */
+.scenes {
+  position: fixed; z-index: 3; top: 0; left: 0; display: flex; gap: 2px;
+  padding: max(14px, env(safe-area-inset-top)) 16px 16px max(16px, env(safe-area-inset-left));
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-size: 12px; line-height: 16px; letter-spacing: 0.06em; text-transform: lowercase;
+}
+.scenes a {
+  color: color-mix(in srgb, var(--ink) 55%, transparent); text-decoration: none; cursor: pointer;
+  padding: 6px 10px; border: 1px solid transparent; border-radius: 4px; transition: color 200ms ease;
+}
+.scenes a:hover { color: var(--ink); }
+.scenes a[aria-current="page"] { color: var(--ink); border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
 .ui a { color: inherit; text-decoration: none; padding: 6px 2px; }
 .ui a:hover { color: var(--ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

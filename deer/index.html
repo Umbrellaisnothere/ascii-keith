@@ -14,6 +14,11 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<nav class="scenes" id="scenes" aria-label="Creatures">
+  <a href="../">koi</a>
+  <a href="../deer/" aria-current="page">deer</a>
+  <a href="../cats/">cats</a>
+</nav>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="intro">
   <div class="intro-box" id="intro-box">
@@ -31,6 +36,7 @@
     <button type="button" role="radio" data-theme-pick="night" style="--dot:#1b2e55">night</button>
   </div>
   <p class="hint"><span class="mouse"><b>click</b> clap</span><span class="mouse"><b>right-click</b> apples</span><span class="touch"><b>tap</b> clap</span><span class="touch"><b>hold</b> apples</span><span class="desk"><b>1 2 3</b> light</span><span class="desk"><b>space</b> pause</span><span id="pause-state"></span></p>
+  <a id="gh" href="https://github.com/Umbrellaisnothere/ascii-keith" target="_blank" rel="noopener">★ github</a>
 </div>
 <script src="creatures.js"></script>
 <script src="app.js"></script>
