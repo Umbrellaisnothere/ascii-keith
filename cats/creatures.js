@@ -1,3 +1,18 @@
+/*
+ * ASCII Creatures: living scenes drawn entirely in character cells.
+ *
+ * Derived from ASCII Koi by pursurer (MIT), https://github.com/pursurer/ascii-koi.
+ * The cell renderer, the lighting model and the clock lettering (AsciiMark) come from
+ * there; the animals are new: walking quadrupeds built from capsules, with two-bone
+ * legs on a gait cycle, rasterised cell by cell, shaded by a light from the upper left
+ * (lit fur gets sparse glyphs, shadowed fur dense ones) and casting a shadow on the ground.
+ *
+ * A species (deer, cat...) is a "kind": its anatomy, poses, coats, behaviour and ground.
+ * The core moves the animals, builds the rig, draws everything and runs the hands:
+ *   poke(x, y)  a click      feed(x, y)  a right-click / long press
+ *
+ * MIT licence.
+ */
 (function (global) {
   "use strict";
 
