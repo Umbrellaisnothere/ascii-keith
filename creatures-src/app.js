@@ -2,7 +2,7 @@
  * The page around the scene: the clock and the day (or my own words) in
  * character cells, the date under them, three light settings, and the controls.
  *
- *   ?theme=<name>               the light (it should be remembered when you switch...)
+ *   ?theme=<name>               the light (remembered when you switch)
  *   ?title=One%20Page&tag=is%20all%20you%20need   my own words instead of the clock
  *   ?ui=0                       no controls (for a wallpaper or a recording)
  *   keys: 1 2 3 or T for the light, space to pause
@@ -114,7 +114,7 @@
         for (const c of [m.glow, m === title ? titleCanvas : tagCanvas]) {
           const r = c && c.getBoundingClientRect();
           if (!r || !r.width || !c.width) continue;
-          s.filter = c === m.glow ? `blur(${14 * dpr}px)` : "none";
+          s.filter = c === m.glow ? `blur(${Math.min(14 * dpr, 20)}px)` : "none";
           s.drawImage(c, r.left * dpr, r.top * dpr, r.width * dpr, r.height * dpr);
         }
       }
@@ -193,6 +193,6 @@
 
   scene.start();
   buildWords().then(() => { box.classList.add("go"); requestAnimationFrame(frame); });
-  /* the canvas text cannot trigger a webfont load; redraw once the mono face is in */
+  /* canvas text cannot trigger a webfont load; redraw once the mono face is in */
   document.fonts?.load(`600 12px "Geist Mono"`).then(() => scene.colors());
 })();

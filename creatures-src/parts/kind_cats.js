@@ -77,14 +77,16 @@
 
     function nextThing(sim, a) {
       const r = sim.rand(a), f = sim.field, lazy = a.look.lazy || 1;
-      const spot = () => { const b = beamCenter(sim); return { x: b.x + (sim.rand(a) - 0.5) * 0.16 * sim.vw, y: sim.clamp(b.y + (sim.rand(a) - 0.5) * 0.14 * sim.vh, f.y0, f.y1) }; };
+      const spot = () => { const b = beamCenter(sim); return { x: b.x + (sim.rand(a) - 0.5) * 0.24 * sim.vw, y: sim.clamp(b.y + (sim.rand(a) - 0.5) * 0.2 * sim.vh, f.y0, f.y1) }; };
+      const floor = () => ({ x: sim.lerp(f.x0 + 50, f.x1 - 50, sim.rand(a)), y: sim.lerp(f.y0, f.y1, sim.rand(a)) });
       if (r < 0.28) {
         go(a, sim.lerp(f.x0 + 40, f.x1 - 40, sim.rand(a)), sim.lerp(f.y0, f.y1, sim.rand(a)), WALK * (0.8 + 0.5 * sim.rand(a)), 10, 30);
         setState(a, "wander", 30, "stand");
       } else if (r < 0.43) setState(a, "sit", 5 + 8 * sim.rand(a), "sit");
       else if (r < 0.59) {
         /* naps happen in the sunbeam, mostly */
-        const nap = sim.rand(a) < 0.7 ? spot() : { x: a.x, y: a.y };
+        const k = sim.rand(a);
+        const nap = k < 0.4 ? spot() : k < 0.75 ? floor() : { x: a.x, y: a.y };
         go(a, nap.x, nap.y, WALK, 12, 30);
         a.mem.then = sim.rand(a) < 0.55 ? "sleep" : "loaf";
         setState(a, "toNap", 30, "stand");
@@ -102,7 +104,7 @@
     }
 
     const cats = {
-      name: "cats", most: 6, sep: 34, far: 0.56, scale: 3.9, dims, poses, looks,
+      name: "cats", most: 6, sep: 44, far: 0.56, scale: 3.9, dims, poses, looks,
       count: (vw) => Math.round(vw / 250 + 0.5),
       shadow: a => a.pose === "loaf" || a.pose === "sleep" ? { rx: 26, ry: 4.5, dx: 4, dy: 1.5 } : { rx: 30, ry: 4.5, dx: 5, dy: 2 },
       fx: {

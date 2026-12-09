@@ -1,3 +1,12 @@
+  /* body parts, for the colouring a species gives them */
+  const PART = { TORSO: 1, NECK: 2, HEAD: 3, MUZZLE: 4, EAR: 5, LEGU: 6, LEGL: 7, FOOT: 8, TAIL: 9, ANT: 10, EXTRA: 11, WHISK: 12 };
+  const STEP = 1 / 60;
+
+  /*
+   * createScene({ canvas, kind, palette, dim?, dpr?, most?, reduce? })
+   * palette() returns the CSS colours of the current theme; kind.palette() turns them into what the kind draws with.
+   * dim() returns the title's box in canvas pixels, or null: the animals fade under it, and the letters take on their colour.
+   */
   function createScene(opts) {
     const canvas = opts.canvas, ctx = canvas.getContext("2d");
     const kind = opts.kind, D = kind.dims, reduce = !!opts.reduce;
@@ -340,7 +349,9 @@
 
     /* ── geometry and colours ── */
     function size(w, h) {
-      dpr = opts.dpr ? opts.dpr() : Math.min(3, global.devicePixelRatio || 1);
+      /* cap the pixel ratio so phones and tablets don't render a needlessly huge canvas:
+         at the cell size we draw, 2x is already crisp, and the lower fill cost keeps motion smooth */
+      dpr = opts.dpr ? opts.dpr() : Math.min(w < 820 ? 2 : 2.5, global.devicePixelRatio || 1);
       vw = w; vh = h;
       cw = clamp(Math.round(vw / 170), 6, 9); ch = cw + 3; K = clamp(vw / 1000, 0.62, 1);
       canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
@@ -360,10 +371,10 @@
       for (const i of touched) { tileA[i] = 0; glyphA[i] = 0; tintA[i] = 0; }
       touched.length = 0;
       shade.fill(0);
-      const box = opts.dim ? opts.dim() : null, pad = cw * 8;
+      const box = opts.dim ? opts.dim() : null, pad = cw * 6;
       const dimAt = box ? (x, y) => {
         const d = Math.hypot(Math.max(box.left - x, 0, x - box.right), Math.max(box.top - y, 0, y - box.bottom));
-        return 0.1 + 0.9 * sstep(0, pad, d);
+        return 0.45 + 0.55 * sstep(0, pad, d);
       } : () => 1;
       for (const a of animals.filter(a => a.seen > 0).sort((p, q) => p.y - q.y)) rasterize(a, dimAt);
 

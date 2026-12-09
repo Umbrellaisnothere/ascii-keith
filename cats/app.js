@@ -114,7 +114,7 @@
         for (const c of [m.glow, m === title ? titleCanvas : tagCanvas]) {
           const r = c && c.getBoundingClientRect();
           if (!r || !r.width || !c.width) continue;
-          s.filter = c === m.glow ? `blur(${14 * dpr}px)` : "none";
+          s.filter = c === m.glow ? `blur(${Math.min(14 * dpr, 20)}px)` : "none";
           s.drawImage(c, r.left * dpr, r.top * dpr, r.width * dpr, r.height * dpr);
         }
       }

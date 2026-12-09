@@ -63,10 +63,13 @@
       if (a.state === "lie") { setState(a, "idle", 1 + 2 * r, "stand"); return; }
       if (r < 0.50) { setState(a, "graze", 6 + 8 * sim.rand(a), "graze"); a.mem.chew = 1; a.goal = null; }
       else if (r < 0.80) {
-        /* every deer keeps its own place in the herd, so the group spreads out instead of stacking */
-        const f = sim.field, ox = ((a.i % 4) - 1.5) * 0.115 * sim.vw + (sim.rand(a) - 0.5) * 0.05 * sim.vw, oy = (Math.floor(a.i / 4) - 0.5) * 0.4 * (f.y1 - f.y0) + (sim.rand(a) - 0.5) * 0.08 * (f.y1 - f.y0);
-        go(a, sim.clamp(h.x + ox, f.x0 + 20, f.x1 - 20), sim.clamp(h.y + oy, f.y0, f.y1), WALK * (0.8 + 0.4 * sim.rand(a)), 10, 40);
-        setState(a, "wander", 30, "stand"); a.mem.chew = 0;
+        /* each deer mostly picks its own spot across the field, with only a gentle pull toward the
+           herd, so the group loosely hangs together without marching in lockstep */
+        const f = sim.field, pull = 0.22 + 0.33 * sim.rand(a);
+        const tx = sim.lerp(sim.lerp(f.x0 + 30, f.x1 - 30, sim.rand(a)), h.x, pull) + (sim.rand(a) - 0.5) * 0.12 * sim.vw;
+        const ty = sim.lerp(sim.lerp(f.y0, f.y1, sim.rand(a)), h.y, pull) + (sim.rand(a) - 0.5) * 0.12 * (f.y1 - f.y0);
+        go(a, sim.clamp(tx, f.x0 + 20, f.x1 - 20), sim.clamp(ty, f.y0, f.y1), WALK * (0.7 + 0.5 * sim.rand(a)), 10, 40);
+        setState(a, "wander", 18 + 22 * sim.rand(a), "stand"); a.mem.chew = 0;
       }
       else if (r < 0.90) { setState(a, "alert", 1.8 + 2 * sim.rand(a), "alert"); a.mem.chew = 0; }
       else { setState(a, "lie", 14 + 14 * sim.rand(a), "lie"); a.goal = null; a.mem.chew = 0; }

@@ -1,3 +1,18 @@
+/*
+ * ASCII Creatures: living scenes drawn entirely in character cells.
+ *
+ * Derived from ASCII Koi by pursurer (MIT), https://github.com/pursurer/ascii-koi.
+ * The cell renderer, the lighting model and the clock lettering (AsciiMark) come from
+ * there; the animals are new: walking quadrupeds built from capsules, with two-bone
+ * legs on a gait cycle, rasterised cell by cell, shaded by a light from the upper left
+ * (lit fur gets sparse glyphs, shadowed fur dense ones) and casting a shadow on the ground.
+ *
+ * A species (deer, cat...) is a "kind": its anatomy, poses, coats, behaviour and ground.
+ * The core moves the animals, builds the rig, draws everything and runs the hands:
+ *   poke(x, y)  a click      feed(x, y)  a right-click / long press
+ *
+ * MIT licence.
+ */
 (function (global) {
   "use strict";
 
@@ -380,7 +395,9 @@
 
     /* ── geometry and colours ── */
     function size(w, h) {
-      dpr = opts.dpr ? opts.dpr() : Math.min(3, global.devicePixelRatio || 1);
+      /* cap the pixel ratio so phones and tablets don't render a needlessly huge canvas:
+         at the cell size we draw, 2x is already crisp, and the lower fill cost keeps motion smooth */
+      dpr = opts.dpr ? opts.dpr() : Math.min(w < 820 ? 2 : 2.5, global.devicePixelRatio || 1);
       vw = w; vh = h;
       cw = clamp(Math.round(vw / 170), 6, 9); ch = cw + 3; K = clamp(vw / 1000, 0.62, 1);
       canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
@@ -400,10 +417,10 @@
       for (const i of touched) { tileA[i] = 0; glyphA[i] = 0; tintA[i] = 0; }
       touched.length = 0;
       shade.fill(0);
-      const box = opts.dim ? opts.dim() : null, pad = cw * 8;
+      const box = opts.dim ? opts.dim() : null, pad = cw * 6;
       const dimAt = box ? (x, y) => {
         const d = Math.hypot(Math.max(box.left - x, 0, x - box.right), Math.max(box.top - y, 0, y - box.bottom));
-        return 0.1 + 0.9 * sstep(0, pad, d);
+        return 0.45 + 0.55 * sstep(0, pad, d);
       } : () => 1;
       for (const a of animals.filter(a => a.seen > 0).sort((p, q) => p.y - q.y)) rasterize(a, dimAt);
 
@@ -713,10 +730,13 @@
       if (a.state === "lie") { setState(a, "idle", 1 + 2 * r, "stand"); return; }
       if (r < 0.50) { setState(a, "graze", 6 + 8 * sim.rand(a), "graze"); a.mem.chew = 1; a.goal = null; }
       else if (r < 0.80) {
-        /* every deer keeps its own place in the herd, so the group spreads out instead of stacking */
-        const f = sim.field, ox = ((a.i % 4) - 1.5) * 0.115 * sim.vw + (sim.rand(a) - 0.5) * 0.05 * sim.vw, oy = (Math.floor(a.i / 4) - 0.5) * 0.4 * (f.y1 - f.y0) + (sim.rand(a) - 0.5) * 0.08 * (f.y1 - f.y0);
-        go(a, sim.clamp(h.x + ox, f.x0 + 20, f.x1 - 20), sim.clamp(h.y + oy, f.y0, f.y1), WALK * (0.8 + 0.4 * sim.rand(a)), 10, 40);
-        setState(a, "wander", 30, "stand"); a.mem.chew = 0;
+        /* each deer mostly picks its own spot across the field, with only a gentle pull toward the
+           herd, so the group loosely hangs together without marching in lockstep */
+        const f = sim.field, pull = 0.22 + 0.33 * sim.rand(a);
+        const tx = sim.lerp(sim.lerp(f.x0 + 30, f.x1 - 30, sim.rand(a)), h.x, pull) + (sim.rand(a) - 0.5) * 0.12 * sim.vw;
+        const ty = sim.lerp(sim.lerp(f.y0, f.y1, sim.rand(a)), h.y, pull) + (sim.rand(a) - 0.5) * 0.12 * (f.y1 - f.y0);
+        go(a, sim.clamp(tx, f.x0 + 20, f.x1 - 20), sim.clamp(ty, f.y0, f.y1), WALK * (0.7 + 0.5 * sim.rand(a)), 10, 40);
+        setState(a, "wander", 18 + 22 * sim.rand(a), "stand"); a.mem.chew = 0;
       }
       else if (r < 0.90) { setState(a, "alert", 1.8 + 2 * sim.rand(a), "alert"); a.mem.chew = 0; }
       else { setState(a, "lie", 14 + 14 * sim.rand(a), "lie"); a.goal = null; a.mem.chew = 0; }
